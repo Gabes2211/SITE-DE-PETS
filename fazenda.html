@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b3c">
+  <title>Fazenda Recomeço — Santuário para animais abandonados</title>
+  <link rel="stylesheet" href="fazenda.css">
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#topo">🐾 Fazenda Recomeço</a>
+    <nav>
+      <a href="#mapa">Fazenda 3D</a>
+      <a href="#jornada">Jornada do resgate</a>
+      <a href="#estrutura">Estrutura</a>
+      <a href="#ajudar">Como ajudar</a>
+      <a href="index.html">Prontuário dos pets</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="topo">
+    <p class="eyebrow">Projeto de santuário e abrigo rural</p>
+    <h1>Um recomeço para quem foi deixado para trás</h1>
+    <p>Uma fazenda planejada para resgatar, tratar, abrigar e encaminhar para adoção cães, gatos, cavalos, animais de fazenda e aves abandonados.</p>
+    <a class="btn" href="#mapa">Explorar a fazenda em 3D</a>
+  </section>
+
+  <section class="map" id="mapa">
+    <aside class="panel">
+      <h2>Lugares da fazenda</h2>
+      <p class="hint">Escolha um local na lista ou clique nele no modelo.</p>
+      <ul id="areaList"></ul>
+    </aside>
+
+    <div class="stage" id="stage">
+      <div id="labels" aria-hidden="true"></div>
+      <div class="controls">
+        <button id="btnHome">🏡 Visão geral</button>
+        <button id="btnTour" aria-pressed="false">▶ Tour</button>
+        <button id="btnRoof" aria-pressed="false">🔍 Ver por dentro</button>
+        <button id="btnNight" aria-pressed="false">🌙 Noite</button>
+        <button id="btnLabels" aria-pressed="true">🏷 Nomes</button>
+      </div>
+      <p class="help">Arraste para girar · Role ou use dois dedos para aproximar · Botão direito para mover</p>
+      <article class="info" id="info" hidden aria-live="polite">
+        <button class="close" id="infoClose" aria-label="Fechar">×</button>
+        <h3 id="infoTitle"></h3>
+        <p id="infoText"></p>
+        <ul id="infoItems"></ul>
+        <p class="cap" id="infoCap"></p>
+      </article>
+      <p class="fallback" id="fallback" hidden>Seu navegador não conseguiu abrir o 3D (WebGL indisponível). A lista de lugares continua funcionando.</p>
+    </div>
+  </section>
+
+  <section class="block" id="jornada">
+    <h2>A jornada de cada animal</h2>
+    <ol class="steps">
+      <li><strong>Resgate</strong><span>O veículo busca o animal com caixas de transporte, guias e kit de primeiros socorros.</span></li>
+      <li><strong>Triagem</strong><span>Na clínica: exame, peso, foto, microchip e abertura do prontuário.</span></li>
+      <li><strong>Quarentena</strong><span>Separado dos demais até os exames descartarem doenças contagiosas.</span></li>
+      <li><strong>Tratamento</strong><span>Vacinas, vermífugo, castração, curativos e reabilitação.</span></li>
+      <li><strong>Convivência</strong><span>Canil, gatil ou pasto, com socialização e enriquecimento.</span></li>
+      <li><strong>Adoção</strong><span>Entrevista, termo de responsabilidade e acompanhamento pós-adoção.</span></li>
+    </ol>
+  </section>
+
+  <section class="block" id="estrutura">
+    <h2>O que a fazenda precisa para funcionar</h2>
+    <div class="cards">
+      <article><h3>👩‍⚕️ Equipe</h3><ul><li>Veterinário responsável técnico</li><li>Auxiliar veterinário</li><li>Tratadores em turnos, inclusive à noite</li><li>Coordenação de adoção e voluntários</li></ul></article>
+      <article><h3>🥣 Alimentação e higiene</h3><ul><li>Ração por espécie, idade e dieta</li><li>Feno, capim e sal mineral</li><li>Água tratada e bebedouros limpos todo dia</li><li>Produtos de limpeza e areia para gatos</li></ul></article>
+      <article><h3>⚡ Sustentabilidade</h3><ul><li>Energia solar</li><li>Caixa d'água e captação de chuva</li><li>Composteira para resíduos vegetais e esterco</li><li>Descarte correto de lixo hospitalar</li></ul></article>
+      <article><h3>📋 Antes de abrir</h3><ul><li>Registro como ONG ou associação</li><li>Licenças da prefeitura e do órgão ambiental</li><li>Registro no conselho de veterinária</li><li>Orçamento mensal e fundo de emergência</li></ul></article>
+    </div>
+  </section>
+
+  <section class="block" id="ajudar">
+    <h2>Como ajudar</h2>
+    <div class="cards">
+      <article><h3>🏠 Adotar</h3><p>Dê um lar definitivo. A praça de adoção é onde as famílias conhecem os animais.</p></article>
+      <article><h3>🛏 Lar temporário</h3><p>Acolha filhotes ou animais em recuperação até a adoção.</p></article>
+      <article><h3>🤝 Voluntariado</h3><p>Passeios, banho, limpeza, fotos, transporte e eventos.</p></article>
+      <article><h3>📦 Doações</h3><p>Ração, cobertores, remédios dentro da validade e material de construção.</p></article>
+    </div>
+  </section>
+
+  <footer>Fazenda Recomeço é um projeto conceitual. As capacidades indicadas são estimativas de planejamento.</footer>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="fazenda.js"></script>
+</body>
+</html>
