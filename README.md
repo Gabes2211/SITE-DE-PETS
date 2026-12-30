@@ -1,3 +1,9 @@
+# Fazenda Recomeço + Meus Pets
+
+## Fazenda 3D (`fazenda.html`)
+Site de um santuário para animais abandonados, com modelo 3D interativo da fazenda: casa sede, clínica veterinária, quarentena, canil, gatil, estábulo, pasto, galinheiro, lago e outros locais.
+Basta abrir `fazenda.html` no navegador (o Three.js r128, licença MIT, está em `vendor/`). Para o GitHub Pages, envie também `fazenda.*` e a pasta `vendor/`.
+
 # Meus Pets — Acompanhamento
 
 Site pessoal para cadastrar pets e manter histórico de saúde e consultas.
