@@ -37,6 +37,13 @@ h1,h2,h3{line-height:1.2;margin:0 0 10px}
 .steps strong{display:block}.steps span{font-size:.88rem;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .cards ul{padding-left:18px;margin:0}.cards p{margin:0}
+.table{margin-top:18px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line)}
+caption{text-align:left;font-weight:800;padding:6px 0}
+td,th{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+td:last-child{text-align:right;white-space:nowrap}
+tfoot{font-weight:800;background:#f1f7f0}
+.note{font-size:.85rem;color:var(--muted)}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:48px 20px 28px}
 @media(max-width:780px){
   .nav{flex-direction:column;gap:4px;align-items:flex-start;padding:9px 14px}.nav nav{max-width:100%}
