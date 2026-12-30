@@ -2,15 +2,15 @@
 
 /* ---------- Dados dos lugares (x,z = posição no terreno) ---------- */
 const AREAS = [
-  { id:"portaria", icon:"🚪", name:"Portaria e entrada", x:0, z:44, r:9, h:8,
+  { id:"portaria", icon:"🚪", name:"Portaria e entrada", x:0, z:89, r:9, h:8,
     text:"Entrada controlada, com portão duplo para evitar fugas e placa de boas-vindas.",
     items:["Registro de visitantes","Portão duplo de segurança","Estacionamento"], cap:"Ponto de chegada" },
   { id:"sede", icon:"🏡", name:"Casa sede", x:0, z:12, r:8, h:9,
     text:"Coração da fazenda: recepção, escritório e moradia do caseiro para plantão 24 horas.",
     items:["Recepção e adoções","Escritório","Cozinha e quarto de plantão","Sala de voluntários"], cap:"15 a 20 pessoas" },
-  { id:"vet", icon:"🏥", name:"Clínica veterinária", x:-22, z:14, r:8, h:7,
-    text:"Atendimento de todo animal que chega, além de vacinas, castrações e emergências.",
-    items:["Consultório","Centro cirúrgico","Internação","Farmácia e raio-X"], cap:"30 leitos de internação" },
+  { id:"vet", icon:"🏥", name:"Ambulatório e triagem", x:-22, z:14, r:8, h:7,
+    text:"Porta de entrada da saúde: exames, vacinas e encaminhamento ao hospital.",
+    items:["Consultório","Triagem","Vacinação","Farmácia"], cap:"Primeiro atendimento" },
   { id:"quarentena", icon:"🩹", name:"Quarentena", x:-37, z:-3, r:7, h:6,
     text:"Recém-chegados ficam isolados aqui para não transmitir doenças aos demais.",
     items:["Baias individuais","Entrada com pedilúvio","Materiais de uso exclusivo"], cap:"40 animais" },
@@ -55,7 +55,37 @@ const AREAS = [
     items:["Caixa d'água","Painéis solares","Captação de chuva"], cap:"Reserva para 3 dias" },
   { id:"resgate", icon:"🚑", name:"Veículo de resgate", x:-9, z:27, r:5, h:4,
     text:"Van adaptada para buscar animais feridos ou abandonados.",
-    items:["Caixas de transporte","Maca","Cambão e guias"], cap:"Atendimento de chamados" }
+      items:["Caixas de transporte","Maca","Cambão e guias"], cap:"Atendimento de chamados" },
+  { id:"hospital", icon:"🏨", name:"Hospital veterinário", x:-72, z:14, r:17, h:15,
+    text:"Hospital de dois andares com atendimento 24 horas.",
+    items:["3 centros cirúrgicos","UTI e internação","Raio-X, ultrassom e laboratório","Fisioterapia"], cap:"60 leitos" },
+  { id:"pavilhoes", icon:"🐕", name:"Pavilhões do canil", x:70, z:14, r:19, h:8,
+    text:"Quatro pavilhões de baias com solário, separados por porte.",
+    items:["Alas para idosos e especiais","Pátios de soltura","Cozinha própria"], cap:"Parte dos 200 cães" },
+  { id:"gatil2", icon:"🐈", name:"Vila dos gatos", x:70, z:-34, r:13, h:8,
+    text:"Casas de gatos ao redor de um grande solário telado.",
+    items:["Ala para gatos com FIV e FeLV","Solário com passarelas"], cap:"Parte dos 150 gatos" },
+  { id:"equino", icon:"🏇", name:"Centro de grandes animais", x:-70, z:-38, r:19, h:11,
+    text:"Segundo estábulo e picadeiro para reabilitar cavalos.",
+    items:["Picadeiro","Baias de recuperação","Balança e tronco de manejo"], cap:"Parte dos 30 animais grandes" },
+  { id:"campos", icon:"🌳", name:"Grandes pastagens", x:-12, z:-70, r:24, h:6,
+    text:"Piquetes amplos para rotação do pasto e descanso dos animais.",
+    items:["Piquetes rotativos","Abrigos de sombra","Bebedouros"], cap:"60 animais" },
+  { id:"represa", icon:"💧", name:"Represa", x:65, z:-72, r:17, h:4,
+    text:"Reservatório de água de chuva para a fazenda.",
+    items:["Deck","Bomba e tratamento"], cap:"Segurança hídrica" },
+  { id:"alojamento", icon:"🛏", name:"Alojamento", x:-70, z:58, r:15, h:9,
+    text:"Moradia para plantonistas, estagiários e voluntários.",
+    items:["Quartos","Refeitório","Lavanderia"], cap:"24 pessoas" },
+  { id:"educacao", icon:"🎓", name:"Centro de visitantes", x:35, z:63, r:13, h:9,
+    text:"Auditório e salas para escolas e campanhas de guarda responsável.",
+    items:["Auditório","Loja solidária","Lanchonete"], cap:"120 visitantes" },
+  { id:"usina", icon:"⚡", name:"Usina solar", x:70, z:62, r:17, h:6,
+    text:"Painéis que reduzem a conta de energia da fazenda.",
+    items:["Inversores","Baterias de emergência"], cap:"Energia do complexo" },
+  { id:"frota", icon:"🚐", name:"Base de resgate", x:-32, z:66, r:14, h:8,
+    text:"Garagem da frota que atende chamados na região.",
+    items:["4 ambulâncias veterinárias","Caminhão boiadeiro","Sala de rádio"], cap:"Plantão 24 horas" }
 ];
 
 /* ---------- Interface que funciona mesmo sem 3D ---------- */
@@ -110,19 +140,19 @@ function init3D(){
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xbfe3f5);
-  scene.fog = new THREE.Fog(0xbfe3f5, 230, 420);
-  const camera = new THREE.PerspectiveCamera(45, 1, 0.5, 500);
+  scene.fog = new THREE.Fog(0xbfe3f5, 500, 950);
+  const camera = new THREE.PerspectiveCamera(45, 1, 1, 1200);
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
-  controls.minDistance = 10; controls.maxDistance = 210;
+  controls.minDistance = 10; controls.maxDistance = 460;
   controls.maxPolarAngle = Math.PI * 0.46;
 
   const hemi = new THREE.HemisphereLight(0xffffff, 0x6b8f4e, 0.75);
   const sun = new THREE.DirectionalLight(0xfff1d6, 0.75);
-  sun.position.set(40, 60, 30);
+  sun.position.set(80, 130, 70);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
-  Object.assign(sun.shadow.camera, {left:-70, right:70, top:70, bottom:-70, near:10, far:160});
+  sun.shadow.mapSize.set(4096, 4096);
+  Object.assign(sun.shadow.camera, {left:-140, right:140, top:140, bottom:-140, near:20, far:360});
   sun.shadow.bias = -0.0005;
   scene.add(hemi, sun);
 
@@ -293,27 +323,30 @@ function init3D(){
   const rest = (obj, x, z, rot, parent=scene, y=0) => { obj.position.set(x,y,z); obj.rotation.y = rot; parent.add(obj); };
 
   /* ----- Terreno e caminhos ----- */
-  const ground = add(scene, new THREE.BoxGeometry(108, 2, 104), mat(0x7cb85b), 0, -1, 0);
+  const ground = add(scene, new THREE.BoxGeometry(198, 2, 198), mat(0x7cb85b), 0, -1, 0);
   ground.castShadow = false;
-  add(scene, new THREE.BoxGeometry(108.2, 4, 104.2), mat(0x8a6242), 0, -4, 0);
+  add(scene, new THREE.BoxGeometry(198.2, 4, 198.2), mat(0x8a6242), 0, -4, 0);
   const path = (x1,z1,x2,z2,w=2.4) => {
     const m = flat(scene, w, Math.hypot(x2-x1,z2-z1)+w*0.6, 0xd9c39a, (x1+x2)/2, (z1+z2)/2, 0.01 + Math.random()*0.015);
     m.rotation.y = Math.atan2(x2-x1, z2-z1);
   };
-  path(0,52,0,17,4);                      // estrada de entrada
+  path(0,97,0,17,5);                      // estrada de entrada
   path(0,22,-32,22); path(-22,22,-22,19); // clínica
   path(-32,22,-31,3); path(-31,4,-12,4);  // banho, quarentena, maternidade
   path(0,22,30,22); path(14,22,15,28);    // canil e adoção
   path(12,22,12,3); path(12,4,23,3); path(12,4,12,-15); // gatil e parque
   path(12,-15,36,-15); path(27,-15,27,-20); path(36,-15,38,-20);
   path(-12,4,-12,-17); path(-12,-17,-38,-20); path(-12,-17,2,-23);
-  fence(scene, 104, 100, 0x8b5e3c, 7, 1.5);
+  fence(scene, 194, 194, 0x8b5e3c, 7, 1.5);
+  // avenidas do complexo ampliado
+  path(0,52,-70,45,4); path(0,52,70,45,4); path(-52,45,-52,-55,4); path(52,45,52,-55,4);
+  path(-52,-55,52,-55,4); path(-52,14,-60,24,3); path(-32,22,-52,22,3); path(30,22,52,22,3);
 
   /* ----- Construções ----- */
   const at = id => { const a = AREAS.find(a => a.id === id); const g = group(a.x, a.z); g.userData.area = a; return g; };
 
   { const g = at("portaria");
-    g.position.z = 0; // a portaria fica na cerca (z = 50)
+    g.position.z = 47; // a portaria fica na cerca (z = 97)
     for(const x of [-3.8,3.8]) box(g, 0.8, 5, 0.8, 0x7a5230, x, 0, 50);
     box(g, 8.4, 0.5, 0.6, 0x7a5230, 0, 5, 50);
     sign(g, "Fazenda Recomeço", 0, 4.4, 50.45, 6.4);
@@ -509,15 +542,111 @@ function init3D(){
     sign(g,"RESGATE 🐾",0,1.95,-2.12,2); g.children[g.children.length-1].rotation.y = Math.PI;
   }
 
+  /* ----- Ampliação ----- */
+  // prédio de vários andares com janelas e telhado removível
+  function block(p, w, d, floors, wall, roofColor){
+    house(p, w, d, floors*3.2, wall, roofColor, 3);
+    for(let f=0;f<floors;f++) for(let x=-w/2+2; x<=w/2-2; x+=3.2){
+      if(f===0 && Math.abs(x)<3) continue;
+      add(p, new THREE.BoxGeometry(1.4,1.3,0.12), winMat, x, 1.8+f*3.2, d/2+0.18);
+    }
+  }
+  const beds = (p, nx, nz, gx, gz, color) => { for(let i=0;i<nx;i++) for(let k=0;k<nz;k++){ const x=(i-(nx-1)/2)*gx, z=(k-(nz-1)/2)*gz; box(p,1.1,0.5,2,color,x,0.05,z); box(p,0.9,0.15,0.5,0xffffff,x,0.55,z-0.7); } };
+  function ambulance(p, x, z){
+    const g = group(x,z,p);
+    box(g,2.4,1.8,3.4,0xffffff,0,0.6,-0.5); box(g,2.4,1.2,1.4,0xffffff,0,0.6,1.9); box(g,2.45,0.3,3.45,0x2f6b3c,0,1.1,-0.5);
+    for(const a of [-1.2,1.2]) for(const b of [-1.5,1.7]) cyl(g,0.55,0.55,0.4,0x222222,a,0.05,b).rotation.z = Math.PI/2;
+  }
+
+  { const g = at("hospital");
+    block(g, 24, 14, 2, 0xf7fbfc, 0x2e86ab);
+    sign(g, "Hospital Veterinário 24h", 0, 6, 7.4, 10);
+    for(const [w,h,y] of [[0.7,2.4,0],[2.4,0.7,0.85]]) box(g,w,h,0.2,0xd63031,9.5,4.6+y,7.3);
+    beds(g, 7, 2, 2.6, 5, 0x8fb8d8);
+    box(g,6,0.3,4,0x2e86ab,0,3,9);
+    for(const x of [-2.6,2.6]) box(g,0.3,3,0.3,0xffffff,x,0,10.7);
+    ambulance(g, 8, 12);
+  }
+
+  { const g = at("pavilhoes");
+    flat(g, 32, 34, 0xcbb894);
+    for(let k=0;k<4;k++){
+      const z = -12.5+k*8.4;
+      box(g,30,2.2,0.2,0xd9a066,0,0,z-2.6);
+      for(let i=0;i<=10;i++) box(g,0.12,1.4,5,0x8a949a,-15+i*3,0,z);
+      for(let i=0;i<10;i++) box(g,1.4,0.3,1.1,0x2e86c1,-13.5+i*3,0,z-1.8);
+      const r = group(0,z-1.6,g); r.position.y = r.userData.y = 2.5; box(r,30.4,0.2,2.6,0xa8432f); roofs.push(r);
+    }
+    fence(g, 32, 34, 0x6d7a80, 3);
+    for(let i=0;i<12;i++) roam(dog([0xc98b4b,0x3b2f2f,0xf4f1ea,0xd9b38c][i%4]), 70, 14+((i%4)-1.5)*8.4+1, 27, 1.5, 1.2);
+  }
+
+  { const g = at("gatil2");
+    for(const x of [-9,9]){ const c = group(x,0,g); house(c, 7, 9, 3.4, 0xfff1dc, 0x7d5ba6, 1.4); beds(c,2,2,2.4,3.5,0x9b7bc0); }
+    flat(g, 10, 14, 0xc9b79a);
+    for(const x of [-5,0,5]) for(const z of [-7,7]) box(g,0.2,3.6,0.2,0x6d4c33,x,0,z);
+    add(g, new THREE.BoxGeometry(10,3.6,14), mat(0xffffff,{transparent:true,opacity:0.16,depthWrite:false}), 0, 1.8, 0);
+    for(let i=0;i<9;i++) roam(cat([0x8d8d8d,0xe59a3c,0x222222][i%3]), 70, -34, 8, 12, 0.8);
+  }
+
+  { const g = at("equino");
+    const b = group(-8,-4,g); house(b, 16, 12, 5, 0xb03a2e, 0x4a4e54, 4.5); sign(b,"Grandes Animais",0,4.1,6.2,6);
+    for(const x of [-4,4]) rest(horse(0x8b5a2b,0x2d1b0e), x, -1, 0, b);
+    const a = group(12,4,g); cyl(a,8,8,0.12,0xd9b98a,0,0,0,32);
+    for(let i=0;i<28;i++){ const t=i/28*Math.PI*2; box(a,0.25,1.2,0.25,0xf4f1ea,Math.cos(t)*8,0,Math.sin(t)*8); }
+    person(-58,-34,0x2e86c1);
+    roam(horse(0xd8c3a5,0xf4f1ea), -58, -34, 9, 9, 2); roam(horse(0x3b2414,0x111111), -58, -34, 9, 9, 1.6);
+  }
+
+  { const g = at("campos");
+    flat(g, 72, 26, 0x8fc463);
+    fence(g, 72, 26, 0xa97c50, 4, 1.3);
+    for(const x of [-12,12]) box(g,0.18,1.1,26,0xa97c50,x,0,0);
+    for(const x of [-27,2,27]){ for(const a of [-2,2]) for(const b of [-1.5,1.5]) box(g,0.25,2.4,0.25,0x6d4c33,x+a,0,-8+b); box(g,5,0.25,4,0x8e3626,x,2.4,-8); }
+    for(const x of [-36,-12,12]){ for(let i=0;i<3;i++) roam(i?cow():goat(0xf4f1ea), x, -70, 20, 20, 0.6); }
+    roam(horse(0x8b5a2b,0x2d1b0e), 12, -70, 20, 20, 1.2);
+  }
+
+  { const g = at("represa");
+    add(g, new THREE.CylinderGeometry(15,15,0.12,48), mat(0x3f96c9), 0, 0.08, 0).castShadow = false;
+    for(let i=0;i<40;i++){ const a=i/40*Math.PI*2; ball(g,0.7+(i%3)*0.2,0x9a9a92,Math.cos(a)*15.3,0.2,Math.sin(a)*15.3); }
+    box(g,3,0.2,8,0xa97c50,0,0.2,13);
+    for(let i=0;i<8;i++){ const d=bird(0xf4f1ea,true); d.position.y=-0.1; roam(d, 65, -72, 18, 18, 0.7); }
+  }
+
+  { const g = at("alojamento");
+    block(g, 22, 10, 2, 0xf6e7c1, 0x8e5a3c); sign(g,"Alojamento",0,3.4,5.4,5); beds(g,6,2,3,3.5,0x5b8bd0);
+  }
+
+  { const g = at("educacao");
+    block(g, 18, 12, 2, 0xfbf1dd, 0x3d8b5a); sign(g,"Centro de Visitantes",0,6,6.4,8);
+    for(let i=0;i<4;i++) for(let k=0;k<6;k++) box(g,1,0.6,0.8,0x8c5a32,-6+k*2.4,0,-3+i*2);
+    for(const x of [-5,0,5]) person(x, 9, 0xe67e22, g);
+  }
+
+  { const g = at("usina");
+    flat(g, 34, 28, 0xb9b4a4);
+    for(let r=0;r<6;r++) for(let c=0;c<8;c++){ const x=-14+c*4, z=-11+r*4.4; box(g,0.2,0.9,0.2,0x555555,x,0,z); box(g,3.6,0.14,2.6,0x1b2a4a,x,1,z).rotation.x=0.4; }
+  }
+
+  { const g = at("frota");
+    flat(g, 30, 18, 0x9c9c94);
+    const s = group(0,-5,g); s.position.y = s.userData.y = 4; box(s,28,0.3,7,0x2f6b3c); roofs.push(s);
+    for(const x of [-13.5,-4.5,4.5,13.5]) for(const z of [-8,-2]) box(g,0.3,4,0.3,0x6d7a80,x,0,z);
+    for(const x of [-9,-3,3,9]) ambulance(g,x,-5);
+    const t = group(9,4,g); box(t,3,2.4,6,0xa97c50,0,0.7,-1); box(t,3,2.2,2.2,0xc0392b,0,0.7,3.4);
+    for(const a of [-1.5,1.5]) for(const b of [-3,0,3.4]) cyl(t,0.65,0.65,0.5,0x222222,a,0.05,b).rotation.z = Math.PI/2;
+  }
+
   // árvores e iluminação
-  for(let x=-48;x<=48;x+=8){ tree(x,-47,1+Math.abs(x%3)*0.1); if(Math.abs(x)>16) tree(x,47,0.9,0x4f9d4a); }
-  for(let z=-36;z<=36;z+=9){ tree(-48,z,1.1); tree(49,z,1,0x5aa24f); }
+  for(let x=-90;x<=90;x+=9){ tree(x,-92,1.2); if(Math.abs(x)>16) tree(x,91,1,0x4f9d4a); }
+  for(let z=-80;z<=80;z+=10){ tree(-92,z,1.2); tree(92,z,1.1,0x5aa24f); }
   [[-9,14],[9,14],[-31,-12],[31,6],[-13,24],[8,40],[-8,40],[33,-12]].forEach(p => tree(p[0],p[1],0.8));
-  [[-3,45],[3,34],[-3,24],[10,24],[-14,20],[-30,20],[10,8],[30,20],[-10,-15],[22,-17]].forEach(p => lamp(p[0],p[1]));
+  [[-4,90],[4,78],[-4,66],[4,55],[-48,30],[-48,-20],[48,30],[48,-20],[-20,-52],[20,-52],[-3,45],[3,34],[-3,24],[10,24],[-14,20],[-30,20],[10,8],[30,20],[-10,-15],[22,-17]].forEach(p => lamp(p[0],p[1]));
   [-16,16].forEach(x => { const l = new THREE.PointLight(0xffc46b, 0, 45); l.position.set(x,7,12); scene.add(l); lamps.push(l); });
 
   /* ----- Câmera, seleção e botões ----- */
-  const HOME = {target:new THREE.Vector3(0,0,2), dir:new THREE.Vector3(0.35,0.75,1).normalize(), dist:125};
+  const HOME = {target:new THREE.Vector3(0,0,4), dir:new THREE.Vector3(0.3,0.85,1).normalize(), dist:235};
   let flight = null;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function flyTo(target, dist, dir){
@@ -632,12 +761,19 @@ function init3D(){
 
     if(showLabels){
       // em telas estreitas, mostra só o nome do local escolhido quando está longe
-      const crowded = w < 600 && camera.position.distanceTo(controls.target) > 80;
-      labels.forEach((l,i) => {
+      const crowded = w < 600 && camera.position.distanceTo(controls.target) > 140;
+      const placed = [];
+      // o local escolhido tem prioridade; nomes que se sobrepõem ficam ocultos
+      const order = labels.map((_,i) => i).sort((a,b) => (AREAS[b]===selected) - (AREAS[a]===selected));
+      order.forEach(i => {
+        const l = labels[i];
         v.copy(l.pos).project(camera);
         const vis = v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1 && (!crowded || selected === AREAS[i]);
-        l.el.style.display = vis ? "" : "none";
-        if(vis) l.el.style.transform = `translate(-50%,-100%) translate(${(v.x+1)/2*w}px,${(1-v.y)/2*h}px)`;
+        const x = (v.x+1)/2*w, y = (1-v.y)/2*h;
+        const half = (l.width || (l.width = l.el.offsetWidth) || 120)/2;
+        const free = vis && !placed.some(p => Math.abs(p.x-x) < p.half+half && Math.abs(p.y-y) < 22);
+        l.el.style.visibility = free ? "visible" : "hidden";
+        if(free){ placed.push({x,y,half}); l.el.style.transform = `translate(-50%,-100%) translate(${x}px,${y}px)`; }
       });
     }
   });
